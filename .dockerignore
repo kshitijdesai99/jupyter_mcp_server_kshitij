@@ -1,0 +1,11 @@
+.git
+.venv
+env
+__pycache__
+*.py[cod]
+*.ipynb
+.ipynb_checkpoints
+.pytest_cache
+.ruff_cache
+tests
+

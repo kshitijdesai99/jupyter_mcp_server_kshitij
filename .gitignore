@@ -1,6 +1,11 @@
-env
+.venv/
+env/
 notebook.ipynb
 __pycache__/
-*.pyc
+*.py[cod]
 *.db
-.ipynb_checkpoints
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/

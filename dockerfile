@@ -1,18 +1,18 @@
 FROM python:3.12-slim
 
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    NOTEBOOK_PATH=notebook.ipynb \
+    SERVER_URL=http://host.docker.internal:8888
+
+RUN groupadd --system app && useradd --system --gid app --create-home app
+
 WORKDIR /app
 
-# Install dependencies
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+COPY pyproject.toml README.md ./
+COPY src ./src
+RUN pip install --no-cache-dir .
 
-# Copy the script
-COPY mcp.py /app/notebook_client.py
+USER app
 
-# Set environment variables with the default values
-ENV NOTEBOOK_PATH="notebook.ipynb" \
-    SERVER_URL="http://host.docker.internal:8888" \
-    TOKEN="MY_TOKEN"
-
-# Run the script
-CMD ["python", "notebook_client.py"]
+ENTRYPOINT ["jupyter-mcp"]

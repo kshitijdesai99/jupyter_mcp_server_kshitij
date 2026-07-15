@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jupyter-mcp-server-kshitij"
+version = "0.2.0"
+description = "A focused MCP server for safely editing and executing one live Jupyter notebook."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "jupyter-kernel-client>=0.9,<1",
+    "jupyter-nbmodel-client>=0.14.8,<1",
+    "mcp>=1.27,<2",
+    "pydantic>=2.11,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<10",
+    "pytest-asyncio>=0.25,<2",
+    "ruff>=0.12,<1",
+]
+
+[project.scripts]
+jupyter-mcp = "jupyter_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/jupyter_mcp"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC", "RUF"]
+
