@@ -1,11 +1,8 @@
 # Jupyter MCP Server
 
-A focused [Model Context Protocol](https://modelcontextprotocol.io/) server for safely reading,
-editing, and executing one live Jupyter notebook.
+I built a [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) server so an agent can read a notebook, add cells and run code without losing variables from earlier cells.
 
-The implementation deliberately stays small: one notebook, one kernel, and the standard `stdio`
-transport. Operations share a session lock, code is appended and executed exactly once, and the
-server waits for the kernel's final execution reply—not the first visible output.
+The server uses one notebook and one kernel. It processes requests one at a time and waits for the kernel to finish before returning the output.
 
 ## What it exposes
 
